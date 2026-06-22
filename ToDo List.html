@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset=" UTF-8">
+
+    <title>ToDo list</title>
+
+    <style>
+
+        body {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+
+        }
+
+        h1{
+            color: gold;
+
+        }
+
+        input{
+            width: 350px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        button{
+            padding: 15px 25px;
+            margin: 10px;
+            background: gold;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        li{
+            font-size: 24px;
+            margin: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>📝 ToDo list</h1>
+
+    <input type="text" id="task" placeholder="Введите задачу">
+
+    <button onclick="addTask()">Добавить</button>
+    <ul id="list"></ul>
+
+    <script>
+
+        function addTask(){
+
+            let task = 
+            document.getElementById("task").value;
+
+            let li = 
+            document.createElement("li");
+
+            li.innerHTML = 
+            task + ' <button onclick="this.parentElement.remove()">❌</button>';
+
+            document.getElementById("list").appendChild(li);
+            document.getElementById("task").value = "";
+
+        }
+
+    </script>
+</body>
+</html>

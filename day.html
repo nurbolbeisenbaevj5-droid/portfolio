@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Нурбол</title>
+
+    <style>
+
+        body{
+            background: black;
+            color: white;
+            text-align: center;
+        }
+
+        h1{
+            color: yellow;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Салем мен Нурбол 😎</h1>
+
+    <img src="загрузка.jpg" width="250">
+
+    <p>мен IT уиренип журмин💻</p>
+
+    <h2 id="text">Салам бро 😎</h2>
+
+    <button onclick="changeText()">
+        изменить текст
+    </button>
+
+    <button onclick="changeColor()">
+        Сменить цвет
+    </button>
+
+    <button onclick="showHide()">
+        Показать / Скрыть
+    </button>
+
+    <h2 id="count">0</h2>
+    <button onclick="plus()">
+        +1
+    </button>
+
+    <button onclick="minus()">
+        -1
+    </button>
+
+    <button onclick="resetCount()">
+        Сбросить
+    </button>
+
+    <h2 id="random">0</h2>
+
+    <button onclick="randomNumber()">
+        🎲Случайное число
+    </button>
+
+    <h2 id="game">Угадай число от 1 до 10 🎲</h2>
+
+    <button onclick="guess()">
+        Играть
+    </button>
+ 
+    <input id="userNumber" type="number">
+
+    <button onclick="checkNumber()">
+        Проверить
+    </button>
+
+    <h2 id="result"></h2>
+
+    <button onclick="nightModel()">
+        🌙🔥Ночь наша
+    </button>
+
+    <h2 id="clock">00:00:00</h2>
+
+    <h3 id="date"></h3>
+
+    <script>
+
+        function changeColor(){
+
+            document.getElementById("text").style.color = "lime";
+        }
+
+        function changeText(){
+
+            document.getElementById("text").innerHTML=
+            "Ночь наша 🌙🔥";
+        }
+
+         function showHide(){
+            let text = document.getElementById("text");
+
+            if(text.style.display =="none"){
+                text.style.display = "block";
+            }else{
+        text.style.display = "none";
+           }
+         }
+
+         let n = 0;
+
+         function plus(){
+
+            n = n + 1;
+
+            document.getElementById("count").innerHTML = n;
+         }
+
+         function minus(){
+            n = n - 1;
+
+            document.getElementById("count").innerHTML = n;
+         }
+
+         function resetCount(){
+
+            n = 0;
+
+            document.getElementById("count").innerHTML = n;
+         }
+
+         function randomNumber(){
+
+            let number = Math.floor(Math.random()* 100) + 1;
+
+            document.getElementById("random").innerHTML = number
+         }
+
+         function guess(){
+
+            let number = Math.floor(Math.random() * 10) + 1;
+
+            alert("Выпало число: " + number);
+
+         }
+
+         function checkNumber(){
+
+            let secret = 5;
+
+            let user = document.getElementById("userNumber").value;
+
+            if(user == secret){
+
+                document.getElementById("result").innerHTML =
+                "Красачик бро 😎🔥";
+            }else{
+                 document.getElementById("result").innerHTML =
+                "Не угадал😁";
+            }
+         }
+
+         function nightModel(){
+            document.body.style.backgrounColor = "blac";
+            document.body.style.color = "lime";
+         }
+
+         function updateClock(){
+            let now = new Date();
+            let hourse = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+         if(hourse < 10){
+            hourse = "0" + hourse;
+         }
+
+         if(minutes < 10){
+            minutes = "0" + minutes;
+         }
+
+         if(seconds < 10){
+            seconds = "0" + seconds;
+         }
+
+         document.getElementById("clock").innerHTML =
+            hourse + ":" + minutes + ":" +seconds;
+
+            let day = now.getDate();
+        let month = now.getMonth() + 1;
+        if(month < 10){
+            month = "0" + month;
+        }
+        let year = now.getFullYear();
+
+        document.getElementById("date").innerHTML =
+        day + "." + month + "." + year;
+
+        }
+            
+        setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+
+</html>
